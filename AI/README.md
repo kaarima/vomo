@@ -23,7 +23,7 @@ The application records audio, transcribes it using the Groq API with the Whispe
   - `fs = 16000`: Audio sample rate (16 kHz).
   - Audio is recorded in mono (1 channel) with 16-bit integer format.
 - **API Key**:
-  - `api_key`: Hardcoded Groq API key for transcription (replace with environment variable in production for security).
+  - `api_key`: read from the `GROQ_API_KEY` environment variable.
 - **File Path**:
   - `filename`: Path to save the recorded WAV file (`recorded.wav` in the script's directory).
 
@@ -96,7 +96,6 @@ The application records audio, transcribes it using the Groq API with the Whispe
 
 ## Notes
 
-- **Security**: The API key is hardcoded, which is insecure. Use environment variables (e.g., `os.getenv`) in production.
 - **Error Handling**: Add try-except blocks for file operations and API calls to handle potential failures (e.g., file not found, API timeout).
 - **Regex Limitation**: The regex `r'\d+(\.\d+)?'` matches integers and simple floats (e.g., "3.5") but may fail for complex numbers or malformed input. Consider enhancing the regex for robustness.
 - **Variable Naming**: The variable `value` is used for both distance and degree in console messages, which could cause confusion (e.g., "Turning left by {value} degrees" should use `degree`).
@@ -108,6 +107,5 @@ The application records audio, transcribes it using the Groq API with the Whispe
 - Add input validation for audio duration and sample rate.
 - Implement error handling for transcription failures or invalid audio files.
 - Support more complex voice commands (e.g., "move forward 5 meters and turn left 90 degrees").
-- Use environment variables for sensitive data like API keys.
 - Add logging instead of print statements for better monitoring.
 - Consider streaming audio to avoid saving files, if supported by the Groq API.

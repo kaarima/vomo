@@ -14,7 +14,9 @@ fs = 16000    # sample rate
 app = FastAPI()
 
 
-api_key = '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'
+api_key = os.environ.get("GROQ_API_KEY")
+if not api_key:
+    raise RuntimeError("Set GROQ_API_KEY first: export GROQ_API_KEY=your_key")
 client = Groq(api_key=api_key)
 filename = os.path.dirname(__file__) + "/recorded.wav"
 

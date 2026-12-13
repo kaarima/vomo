@@ -3,8 +3,8 @@
 #include <IPAddress.h>
 
 // WiFi credentials
-constexpr char WIFI_SSID[] = "AndroidAPEEAF";
-constexpr char WIFI_PASS[] = "Soussi00";
+constexpr char WIFI_SSID[] = "YourWiFiName";
+constexpr char WIFI_PASS[] = "YourWiFiPassword";
 
 // Fixed IP configuration
 const IPAddress local_IP(192, 168, 129, 221);

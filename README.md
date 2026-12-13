@@ -101,9 +101,10 @@ it understands: "forward 10", "backward 5", "left 45", "right 90" (cm and degree
 pip install fastapi uvicorn groq sounddevice numpy scipy
 ```
 
-put your own Groq API key in `AI/api.py`, then:
+get a Groq API key, then:
 
 ```bash
+export GROQ_API_KEY=your_key   # never paste it in the code. ask me how i know
 cd AI
 uvicorn api:app --reload --host 0.0.0.0 --port 8000
 ```
